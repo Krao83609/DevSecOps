@@ -1,0 +1,20 @@
+name: Gitleaks pre-commit scanning
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    
+jobs:
+  scan:
+    name: Gitleaks scanning
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v4
+        with: 
+         fetch-depth: 0
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
